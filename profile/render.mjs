@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import * as icons from 'simple-icons';
@@ -47,7 +48,7 @@ function makeHeader(c,face){let body=`<text x="40" y="37" class="muted" font-siz
 const headerFont=await fontData(cfg.username+' '+cfg.name+cfg.role+cfg.location+'@ PROFILE BUILDING IN PUBLIC SQUARES SYSTEMS SMALL ITERATIONS');
 const faceLight=await faceCells(C.light,C.light), faceDark=await faceCells(C.dark,C.dark);
 const output={};
-async function save(name,light,dark){const a=path.join(cardsDir,`${name}-light.svg`),b=path.join(cardsDir,`${name}-dark.svg`);await writeFile(a,light);await writeFile(b,dark);output[name]={light:`profile/cards/${name}-light.svg`,dark:`profile/cards/${name}-dark.svg`};}
+async function save(name,light,dark){const lightHash=createHash('sha256').update(light).digest('hex').slice(0,10),darkHash=createHash('sha256').update(dark).digest('hex').slice(0,10);const lightFile=`${name}-light-${lightHash}.svg`,darkFile=`${name}-dark-${darkHash}.svg`;await writeFile(path.join(cardsDir,`${name}-light.svg`),light);await writeFile(path.join(cardsDir,`${name}-dark.svg`),dark);await writeFile(path.join(cardsDir,lightFile),light);await writeFile(path.join(cardsDir,darkFile),dark);output[name]={light:`profile/cards/${lightFile}`,dark:`profile/cards/${darkFile}`};}
 await save('header',makeHeader(C.light,faceLight),makeHeader(C.dark,faceDark));
 
 const aboutContent=(c,font)=>{let out=text(30,39,'git log --graph',16,c.text);cfg.about.forEach((msg,i)=>{const y=88+i*57, hash=Array.from(msg).reduce((a,ch)=>((a*31+ch.charCodeAt(0))>>>0),7).toString(16).slice(-7), branch=i===0?'main':'origin/main', date=cfg.aboutDates?.[i], metadata=date?`${date}  ·  ${branch}`:branch;out+=revealRect(50,y-18,9,i,c.shades[3],1)+`<path d="M54 ${y-8}v28" stroke="${c.shades[2]}" stroke-width="2"/>`+text(78,y,`${hash}  ${msg}${i===0?' (HEAD -> main)':''}`,14,c.text)+text(78,y+24,metadata,13,c.muted);});return svgWrap(1280,300,out,aboutFont,c);};
@@ -89,4 +90,5 @@ function themeReadme(mode){
 const readme=`<details open>\n<summary>☀️ Light theme</summary>\n\n${themeReadme('light')}\n</details>\n\n<details>\n<summary>🌙 Dark theme</summary>\n\n${themeReadme('dark')}\n</details>\n\nEmail: [dhyeyghoniya28@gmail.com](mailto:dhyeyghoniya28@gmail.com) · [24cs024@charusat.edu.in](mailto:24cs024@charusat.edu.in)\n`;
 await writeFile(path.join(root,'README.md'),readme);
 for (const stale of ['streak-light.svg','streak-dark.svg']) await rm(path.join(cardsDir, stale), { force: true });
+for (const file of await readdir(cardsDir)) if (/^[a-z0-9-]+-(light|dark)-[a-f0-9]{10}\.svg$/i.test(file) && !Object.values(output).some(pair=>pair.light.endsWith(file)||pair.dark.endsWith(file))) await rm(path.join(cardsDir,file),{force:true});
 console.log(`Rendered ${Object.keys(output).length} card pairs to profile/cards and README.md${sample?' using labeled sample stats':''}.`);
