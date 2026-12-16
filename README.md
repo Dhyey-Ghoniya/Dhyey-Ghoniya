@@ -1,7 +1,7 @@
 <details open>
 <summary>☀️ Light theme</summary>
 
-<img src="profile/cards/header-light-f3915f46f6.svg" alt="Dhyey — Tech Enthusiast building tomorrow's solutions with today's technologies. in Rajkot, India" width="1280" style="max-width:100%;height:auto">
+<img src="profile/cards/header-light-8d782a9e5c.svg" alt="Dhyey — Tech Enthusiast building tomorrow's solutions with today's technologies. in Rajkot, India" width="1280" style="max-width:100%;height:auto">
 
 <img src="profile/cards/about-light-30f6dd9ad8.svg" alt="Recent profile activity shown as a Git commit graph" width="1280" style="max-width:100%;height:auto">
 
@@ -22,7 +22,7 @@
 <details>
 <summary>🌙 Dark theme</summary>
 
-<img src="profile/cards/header-dark-6e9c75a1fb.svg" alt="Dhyey — Tech Enthusiast building tomorrow's solutions with today's technologies. in Rajkot, India" width="1280" style="max-width:100%;height:auto">
+<img src="profile/cards/header-dark-ac9db1a680.svg" alt="Dhyey — Tech Enthusiast building tomorrow's solutions with today's technologies. in Rajkot, India" width="1280" style="max-width:100%;height:auto">
 
 <img src="profile/cards/about-dark-37b66c8954.svg" alt="Recent profile activity shown as a Git commit graph" width="1280" style="max-width:100%;height:auto">
 
