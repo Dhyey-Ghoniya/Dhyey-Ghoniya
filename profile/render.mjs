@@ -50,8 +50,8 @@ const output={};
 async function save(name,light,dark){const a=path.join(cardsDir,`${name}-light.svg`),b=path.join(cardsDir,`${name}-dark.svg`);await writeFile(a,light);await writeFile(b,dark);output[name]={light:`profile/cards/${name}-light.svg`,dark:`profile/cards/${name}-dark.svg`};}
 await save('header',makeHeader(C.light,faceLight),makeHeader(C.dark,faceDark));
 
-const aboutContent=(c,font)=>{let out=text(30,39,'git log --graph',16,c.text);cfg.about.forEach((msg,i)=>{const y=88+i*57, hash=Array.from(msg).reduce((a,ch)=>((a*31+ch.charCodeAt(0))>>>0),7).toString(16).slice(-7);out+=revealRect(50,y-18,9,i,c.shades[3],1)+`<path d="M54 ${y-8}v28" stroke="${c.shades[2]}" stroke-width="2"/>`+text(78,y,`${hash}  ${msg}${i===0?' (HEAD -> main)':''}`,14,c.text)+text(78,y+24,`${cfg.aboutDates?.[i]??'Date not provided'}  ·  ${i===0?'main':'origin/main'}`,13,c.muted);});return svgWrap(1280,300,out,aboutFont,c);};
-const aboutText='git log --graph HEAD -> main '+cfg.about.join(' ')+' '+(cfg.aboutDates??[]).join(' ')+' main origin (HEAD -> main) 0123456789abcdef';const aboutFont=await fontData(aboutText);
+const aboutContent=(c,font)=>{let out=text(30,39,'git log --graph',16,c.text);cfg.about.forEach((msg,i)=>{const y=88+i*57, hash=Array.from(msg).reduce((a,ch)=>((a*31+ch.charCodeAt(0))>>>0),7).toString(16).slice(-7), branch=i===0?'main':'origin/main', date=cfg.aboutDates?.[i], metadata=date?`${date}  ·  ${branch}`:branch;out+=revealRect(50,y-18,9,i,c.shades[3],1)+`<path d="M54 ${y-8}v28" stroke="${c.shades[2]}" stroke-width="2"/>`+text(78,y,`${hash}  ${msg}${i===0?' (HEAD -> main)':''}`,14,c.text)+text(78,y+24,metadata,13,c.muted);});return svgWrap(1280,300,out,aboutFont,c);};
+const aboutText='git log --graph HEAD -> main '+cfg.about.join(' ')+' '+(cfg.aboutDates??[]).filter(Boolean).join(' ')+' main origin (HEAD -> main) 0123456789abcdef';const aboutFont=await fontData(aboutText);
 await save('about',aboutContent(C.light,aboutFont),aboutContent(C.dark,aboutFont));
 
 const stackFont=await fontData('TECH STACK '+tileNames.join(' '));

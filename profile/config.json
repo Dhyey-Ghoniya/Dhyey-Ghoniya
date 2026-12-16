@@ -11,7 +11,7 @@
     "ship: deploy TripPilot AI travel planner alongside Docker, GitHub Actions CI, and AI API practicals",
     "init: join GitHub (Oct 2024) and ship Arduino human-following robot firmware"
   ],
-  "aboutDates": ["Date not provided", "Date not provided", "Date not provided", "Oct 2024"],
+  "aboutDates": [null, null, null, "Oct 2024"],
   "stack": ["JavaScript", "React", "Vite", "Tailwind CSS", "React Router", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Axios", "Docker", "GitHub Actions", "Framer Motion", "GSAP", "Arduino C++"],
   "projects": [
     {"name":"OIBSIP_Web_Development_Designing_1","title":"Pizza Delivery App","url":"https://github.com/Dhyey-Ghoniya/OIBSIP_Web_Development_Designing_1","description":"Full-stack MERN pizza delivery application featuring an interactive custom pizza preview builder, Razorpay test checkout, order tracking, and admin inventory alerts.","language":"JavaScript","tags":["React","MongoDB","Razorpay"]},
